@@ -1,0 +1,304 @@
+{
+ "fail": 0,
+ "checks": [
+  {
+   "check": "case: valid solid, one body",
+   "ok": true,
+   "value": "1 body"
+  },
+  {
+   "check": "hood: valid solid, one body",
+   "ok": true,
+   "value": "1 body"
+  },
+  {
+   "check": "plate: valid solid, one body",
+   "ok": true,
+   "value": "1 body"
+  },
+  {
+   "check": "room under the PCB for trimmed THT pins (>= 2.9)",
+   "ok": true,
+   "value": "2.90"
+  },
+  {
+   "check": "battery top below the hot-swap sockets",
+   "ok": true,
+   "value": "0.30 gap"
+  },
+  {
+   "check": "standoff length = plate underside - floor",
+   "ok": true,
+   "value": "8.0 mm"
+  },
+  {
+   "check": "MX plate: top 5.0 above PCB top, 1.5 thick",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "controller + OLED under the hood roof",
+   "ok": true,
+   "value": "0.50 clear"
+  },
+  {
+   "check": "hood roof and battery floor >= 3 mm of wood",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "outer wall >= WALL (6.5)",
+   "ok": true,
+   "value": "6.50"
+  },
+  {
+   "check": "cavity: every corner reachable with a 3.200 mm end mill",
+   "ok": true,
+   "value": "0.02 mm2 unreachable"
+  },
+  {
+   "check": "hood pocket: every corner reachable with a 3.200 mm end mill",
+   "ok": true,
+   "value": "0.00 mm2 unreachable"
+  },
+  {
+   "check": "battery pocket: every corner reachable with a 3.200 mm end mill",
+   "ok": true,
+   "value": "0.00 mm2 unreachable"
+  },
+  {
+   "check": "USB notch wider than the end mill",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "OLED window wider than the end mill",
+   "ok": true,
+   "value": "8.2"
+  },
+  {
+   "check": "pocket depth for the cavity <= 4x the 1/8\" flute length class (<= 13 mm)",
+   "ok": true,
+   "value": "11.50"
+  },
+  {
+   "check": "PCB inside the cavity with the full gap",
+   "ok": true,
+   "value": "gap 1.6"
+  },
+  {
+   "check": "plate inside the cavity with the full gap",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "MX keycaps (18.2) clear the wall by >= 1.0",
+   "ok": true,
+   "value": "1.59"
+  },
+  {
+   "check": "keycaps clear the hood by >= 0.95",
+   "ok": true,
+   "value": "0.97"
+  },
+  {
+   "check": "controller inside the hood pocket (>= 0.5)",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "controller passes through the plate cut-out",
+   "ok": true,
+   "value": "0.00 mm2 overlap"
+  },
+  {
+   "check": "OLED module inside the hood pocket (>= 0.5)",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "OLED module passes through the plate cut-out",
+   "ok": true,
+   "value": "0.00 mm2 overlap"
+  },
+  {
+   "check": "OLED header inside the hood pocket (>= 0.5)",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "OLED header passes through the plate cut-out",
+   "ok": true,
+   "value": "0.00 mm2 overlap"
+  },
+  {
+   "check": "reset switch inside the hood pocket (>= 0.5)",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "reset switch passes through the plate cut-out",
+   "ok": true,
+   "value": "0.00 mm2 overlap"
+  },
+  {
+   "check": "hood front wall sits on the plate (>= 70 % of its width)",
+   "ok": true,
+   "value": "93 %"
+  },
+  {
+   "check": "OLED window over the OLED module",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "USB notch covers the V21 tested slot x 124.19..137.60",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "USB notch covers the V21 tested slot x 123.63..133.63",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "TH3: 3.5 mm standoff clears the switch bottom housings",
+   "ok": true,
+   "value": "0.78"
+  },
+  {
+   "check": "TH3: counterbore keeps >= 2.5 mm wood to the battery / pin pockets",
+   "ok": true,
+   "value": "14.65"
+  },
+  {
+   "check": "TH3: counterbore keeps >= 3 mm wood to the outside wall",
+   "ok": true,
+   "value": "26.62"
+  },
+  {
+   "check": "TH3: plate countersink leaves >= 0.4 mm web to the switch holes",
+   "ok": true,
+   "value": "0.48"
+  },
+  {
+   "check": "TH4: 3.5 mm standoff clears the switch bottom housings",
+   "ok": true,
+   "value": "1.79"
+  },
+  {
+   "check": "TH4: counterbore keeps >= 2.5 mm wood to the battery / pin pockets",
+   "ok": true,
+   "value": "29.03"
+  },
+  {
+   "check": "TH4: counterbore keeps >= 3 mm wood to the outside wall",
+   "ok": true,
+   "value": "24.52"
+  },
+  {
+   "check": "TH4: plate countersink leaves >= 0.4 mm web to the switch holes",
+   "ok": true,
+   "value": "1.47"
+  },
+  {
+   "check": "TH5: 3.5 mm standoff clears the switch bottom housings",
+   "ok": true,
+   "value": "0.78"
+  },
+  {
+   "check": "TH5: counterbore keeps >= 2.5 mm wood to the battery / pin pockets",
+   "ok": true,
+   "value": "11.10"
+  },
+  {
+   "check": "TH5: counterbore keeps >= 3 mm wood to the outside wall",
+   "ok": true,
+   "value": "42.78"
+  },
+  {
+   "check": "TH5: plate countersink leaves >= 0.4 mm web to the switch holes",
+   "ok": true,
+   "value": "0.48"
+  },
+  {
+   "check": "TH6: 3.5 mm standoff clears the switch bottom housings",
+   "ok": true,
+   "value": "1.82"
+  },
+  {
+   "check": "TH6: counterbore keeps >= 2.5 mm wood to the battery / pin pockets",
+   "ok": true,
+   "value": "28.45"
+  },
+  {
+   "check": "TH6: counterbore keeps >= 3 mm wood to the outside wall",
+   "ok": true,
+   "value": "24.59"
+  },
+  {
+   "check": "TH6: plate countersink leaves >= 0.4 mm web to the switch holes",
+   "ok": true,
+   "value": "1.50"
+  },
+  {
+   "check": "TH7: 3.5 mm standoff clears the switch bottom housings",
+   "ok": true,
+   "value": "4.42"
+  },
+  {
+   "check": "TH7: counterbore keeps >= 2.5 mm wood to the battery / pin pockets",
+   "ok": true,
+   "value": "4.45"
+  },
+  {
+   "check": "TH7: counterbore keeps >= 3 mm wood to the outside wall",
+   "ok": true,
+   "value": "21.16"
+  },
+  {
+   "check": "TH7: plate countersink leaves >= 0.4 mm web to the switch holes",
+   "ok": true,
+   "value": "4.11"
+  },
+  {
+   "check": "magnet (147.0, 85.0) inside the wall, >= 1.0 wood both sides",
+   "ok": true,
+   "value": "1.15 / 1.15"
+  },
+  {
+   "check": "magnet (147.0, 85.0) under the hood and clear of the USB notch",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "magnet (147.0, 104.0) inside the wall, >= 1.0 wood both sides",
+   "ok": true,
+   "value": "1.15 / 1.15"
+  },
+  {
+   "check": "magnet (147.0, 104.0) under the hood and clear of the USB notch",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "magnet (140.9, 119.3) inside the wall, >= 1.0 wood both sides",
+   "ok": true,
+   "value": "1.15 / 1.15"
+  },
+  {
+   "check": "magnet (140.9, 119.3) under the hood and clear of the USB notch",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "right half is the mirror of the left (same volumes)",
+   "ok": true,
+   "value": ""
+  }
+ ],
+ "stock": {
+  "case": "170 x 138 x 23 mm rough, 19.95 finished",
+  "hood": "40 x 66 x 14 mm rough, 11.50 finished"
+ }
+}

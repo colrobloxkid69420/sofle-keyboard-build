@@ -1,0 +1,81 @@
+{
+ "magnets": [
+  [
+   147.003,
+   85.0
+  ],
+  [
+   147.003,
+   104.0
+  ],
+  [
+   140.89999999999998,
+   119.277
+  ]
+ ],
+ "outer_bounds": [
+  -3.14,
+  -3.1,
+  156.43,
+  124.84
+ ],
+ "outer_size": [
+  159.57,
+  127.95
+ ],
+ "hood_pocket_bounds": [
+  117.0,
+  70.0,
+  143.75,
+  116.88
+ ],
+ "stack": {
+  "floor_min": 3.0,
+  "floor_top": 8.45,
+  "pcb": [
+   11.35,
+   12.95
+  ],
+  "plate": [
+   16.45,
+   17.95
+  ],
+  "wall_top": 19.95,
+  "hood": [
+   17.95,
+   26.45,
+   29.45
+  ],
+  "standoff": 8.0
+ },
+ "left_case_volume_cm3": 172.75,
+ "left_case_valid": true,
+ "left_hood_volume_cm3": 8.43,
+ "left_hood_valid": true,
+ "left_plate_volume_cm3": 9.41,
+ "left_plate_valid": true,
+ "right_case_volume_cm3": 172.75,
+ "right_case_valid": true,
+ "right_hood_volume_cm3": 8.43,
+ "right_hood_valid": true,
+ "right_plate_volume_cm3": 9.41,
+ "right_plate_valid": true,
+ "files_kb": {
+  "sofle_olive_left_case.step": 807.9,
+  "sofle_olive_left_case.stl": 1005.3,
+  "sofle_olive_left_hood.step": 573.4,
+  "sofle_olive_left_hood.stl": 422.8,
+  "sofle_olive_left_plate.step": 1172.0,
+  "sofle_olive_left_plate.stl": 343.5,
+  "sofle_olive_left_assembly.step": 2837.8,
+  "sofle_olive_left_plate.dxf": 60.4,
+  "sofle_olive_right_case.step": 751.6,
+  "sofle_olive_right_case.stl": 1005.3,
+  "sofle_olive_right_hood.step": 556.2,
+  "sofle_olive_right_hood.stl": 422.7,
+  "sofle_olive_right_plate.step": 1171.4,
+  "sofle_olive_right_plate.stl": 343.5,
+  "sofle_olive_right_assembly.step": 2763.4,
+  "sofle_olive_right_plate.dxf": 57.6
+ }
+}

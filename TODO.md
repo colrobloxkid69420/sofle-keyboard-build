@@ -2,6 +2,18 @@
 
 Check an item only when it is verified on real hardware.
 
+## Olive wood case
+
+- [ ] Measure the controller + OLED stack height above the PCB on your kit (the hood assumes 13.0 mm, `STACK_TOP`)
+- [ ] Cut a test pocket in an olive offcut: feeds, burning, finish of a 11.5 mm deep wall with a 1/8" bit
+- [ ] Cut or print the plate and fit MX switches (1.5 mm aluminium or 1.6 mm FR4)
+- [ ] Full case cut, rest between roughing and finishing, check the plate does not bind in the cavity
+- [ ] USB-C plug reach through the 6.5 mm back wall on both halves
+- [ ] Hood magnets: polarity and holding force
+- [ ] Firmware: first GitHub Actions build of `firmware/` (stock ZMK v0.3 Sofle, OLED + encoder on both halves)
+
+## Upstream V21 printed case
+
 ## V21 case
 
 - [ ] Print the coupons ([case/v21/coupons/](case/v21/coupons/)) and check:
