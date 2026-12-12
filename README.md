@@ -10,6 +10,9 @@
 
 </div>
 
+> [!NOTE]
+> All changes in this fork were made by Claude, an AI model by Anthropic, at the request of the fork's owner. That covers the olive wood case, its CAD scripts and checks, the firmware config, and the docs. Nothing here has been cut, built or tested on real hardware yet. The upstream work is by AdielMag and the Sofle authors.
+
 This is a fork of [AdielMag/sofle-keyboard-build](https://github.com/AdielMag/sofle-keyboard-build) (Sofle Touch, case V21). It keeps the wireless nRF52840 electronics and drops the rest of that build's choices:
 
 | | Upstream Sofle Touch (V21) | This fork |
