@@ -45,6 +45,7 @@ FLOOR_HOLE_D = 2.8          # M2 clearance through the floor, 0.4 mm oversize so
 CBORE_D = 5.6               # counterbore from below for an M2 screw + M2 washer (OD 5.0)
 CBORE_WOOD = 3.5            # wood left under the standoff, clamped by the screw
 PLATE_HOLE_D = 2.2          # M2 clearance in the plate
+PLATE_CNC_TOOL_D = 3.175      # end mill the CNC plate (plate_cnc) is made for: 1/8". Its dogbones are circles of this size
 PLATE_CSK_D = 4.0           # 90 deg countersink in the plate (M2 countersunk head dk 3.8): TH3/TH5 have only
                             # 1.67 mm free radius to the MX top housings, so a button head would touch them
 

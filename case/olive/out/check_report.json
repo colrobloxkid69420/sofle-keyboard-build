@@ -292,6 +292,31 @@
    "value": ""
   },
   {
+   "check": "plate_cnc: valid solid, one body",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "plate_cnc: every opening millable with a 3.175 mm end mill (largest leftover < 0.2 mm2)",
+   "ok": true,
+   "value": "0.06 mm2"
+  },
+  {
+   "check": "plate_cnc: dogbones cut <= 0.5 mm past the drawn outline",
+   "ok": true,
+   "value": "0.07 mm2 beyond"
+  },
+  {
+   "check": "plate_cnc: switch-hole edges unchanged along the middle 8 mm, where the MX clips sit (14.0 mm)",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "check": "plate_cnc: same screw holes and countersinks as the plate",
+   "ok": true,
+   "value": "122 dogbones"
+  },
+  {
    "check": "right half is the mirror of the left (same volumes)",
    "ok": true,
    "value": ""

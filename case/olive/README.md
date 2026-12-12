@@ -81,6 +81,9 @@ The standoffs are 8 mm long, from the cavity floor to the plate underside, and p
 - 1.5 mm aluminium 5052 (laser or waterjet services cut this from the DXF) is the best fit for MX clips.
 - 1.6 mm FR4 from a PCB fab also works with most MX switches; upload the DXF as the board outline.
 - A 3D-printed plate (from the STL) is fine for a first fit test.
+- 1.5 mm PP (polypropylene) or POM gives a softer, deeper sound. Mill it from the CNC plate below.
+
+**CNC plate:** `out/sofle_olive_<side>_plate_cnc.step` and `.dxf` are the same plate with a dogbone in every sharp inside corner, so a 1/8" (3.175 mm) end mill cuts the switch holes square enough for MX. Each dogbone is a 3.175 mm circle through the corner and cuts at most about 0.5 mm past the edge, only near the corners; the middle 8 mm of each switch-hole edge, where the MX clips sit, stays at 14.0 mm. Two switch holes next to the controller opening were 0.07 mm from it, too thin to mill, so in the CNC plate they open into it; the clips are on the other edges, so the switches still hold. Drill the 5 screw holes 2.2 mm and countersink them by hand. Order: screw holes, switch holes, the other openings, the outline last. For PP: a sharp single-flute (O-flute) plastic bit, a fast feed and shallow passes, so it cuts chips instead of melting; test on scrap first. Hold the sheet with double-sided tape on a flat spoilboard.
 
 ## Hardware per half
 
@@ -111,13 +114,13 @@ The full parts list for the build is in [BOM_olive.md](../../BOM_olive.md).
 pip install cadquery shapely numpy trimesh networkx scipy matplotlib
 cd case/olive
 python build_olive.py    # writes out/*.step, *.stl, *.dxf and out/build_report.json
-python check_olive.py    # 59 checks against the PCB, MX envelopes and machining rules
+python check_olive.py    # 64 checks against the PCB, MX envelopes and machining rules
 python render_olive.py   # writes renders/*.png
 ```
 
 Every dimension is in `params_olive.py`. The PCB outline, holes and key positions are read from the Sofle RGB v2.1 KiCad file in `case/v12/fit-check/ref/`, so keep that folder. Tested with Python 3.13 and CadQuery 2.8.
 
-`check_olive.py` covers: valid single solids; room for trimmed pins and the battery; plate height for MX; wall thickness; every pocket corner reachable with the 1/8" bit; PCB, plate and MX keycaps inside the cavity with their gap; keycaps clear of the hood; controller, OLED, OLED header and reset switch inside the hood pocket and through the plate opening; the hood resting on the plate; standoffs clear of the switch housings; counterbores and magnets with enough wood around them; the USB-C notch covering both tested V21 positions; the right half being an exact mirror.
+`check_olive.py` covers: valid single solids; room for trimmed pins and the battery; plate height for MX; wall thickness; every pocket corner reachable with the 1/8" bit; PCB, plate and MX keycaps inside the cavity with their gap; keycaps clear of the hood; controller, OLED, OLED header and reset switch inside the hood pocket and through the plate opening; the hood resting on the plate; standoffs clear of the switch housings; counterbores and magnets with enough wood around them; the USB-C notch covering both tested V21 positions; the CNC plate being millable with the 1/8" bit without moving the MX clip edges; the right half being an exact mirror.
 
 ## Not verified yet
 

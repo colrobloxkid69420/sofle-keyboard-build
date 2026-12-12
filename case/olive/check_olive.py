@@ -7,6 +7,8 @@ import json, math, sys
 from pathlib import Path
 from shapely.geometry import Point, box as sbox, Polygon
 from shapely.ops import unary_union
+from shapely.geometry import LineString
+from shapely import affinity
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -112,9 +114,31 @@ if __name__ == '__main__':
               f'{w_in:.2f} / {w_out:.2f}')
         check(f'magnet ({x:.1f}, {y:.1f}) under the hood and clear of the USB notch', c.within(hood_fp) and c.distance(sbox(USB_X[0], 0, USB_X[1], 400)) >= 1.0)
 
+    # ---- CNC plate (dogbone corners)
+    pc, c2 = P['plate_cnc'], P['plate2d_cnc']; r = PLATE_CNC_TOOL_D / 2
+    check('plate_cnc: valid solid, one body', pc.isValid() and len(pc.Solids()) == 1)
+    bb = sbox(*plate2d.bounds).buffer(6)
+    void_cnc = bb.difference(c2)
+    reach = void_cnc.buffer(-r, quad_segs=32).buffer(r, quad_segs=32)
+    left = void_cnc.difference(reach)
+    worst = max([g.area for g in getattr(left, 'geoms', [left])] or [0])
+    check(f'plate_cnc: every opening millable with a {PLATE_CNC_TOOL_D} mm end mill (largest leftover < 0.2 mm2)', worst < 0.2,
+          f'{worst:.2f} mm2')
+    sharp_void = bb.difference(plate2d)
+    over = plate2d.difference(c2).difference(sharp_void.buffer(0.5)).area
+    check('plate_cnc: dogbones cut <= 0.5 mm past the drawn outline', over < 0.2, f'{over:.2f} mm2 beyond')
+    hold = True
+    for _, cx, cy, a in B.keys():
+        for y in (7.0, -7.0):                        # MX clips sit in the middle of the top and bottom edges
+            seg = affinity.rotate(LineString([(cx - 4, cy + y), (cx + 4, cy + y)]), a, origin=(cx, cy))
+            hold &= seg.within(c2.boundary.buffer(0.01))
+    check('plate_cnc: switch-hole edges unchanged along the middle 8 mm, where the MX clips sit (14.0 mm)', hold)
+    check('plate_cnc: same screw holes and countersinks as the plate', abs(P['plate'].Volume() - pc.Volume() - (plate2d.area - c2.area) * PLATE_T) < 1.0,
+          f'{B.REPORT["plate_cnc_dogbones"]} dogbones')
+
     # ---- mirror
     check('right half is the mirror of the left (same volumes)',
-          all(abs(B.mirror(P[k]).Volume() - P[k].Volume()) < 1e-3 for k in ('case', 'hood', 'plate')))
+          all(abs(B.mirror(P[k]).Volume() - P[k].Volume()) < 1e-3 for k in ('case', 'hood', 'plate', 'plate_cnc')))
 
     # ---- stock
     bx = out.bounds

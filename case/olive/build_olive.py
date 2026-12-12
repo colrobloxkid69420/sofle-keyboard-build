@@ -6,6 +6,7 @@ Parts per half (right = exact mirror of left):
   plate  1.5 mm aluminium or FR4 plate (laser / waterjet / PCB fab), screwed to M2 standoffs
 
 Outputs (out/): STEP per part and per assembled half, STL per part, DXF of the plate, build_report.json.
+Also a CNC version of the plate (plate_cnc, STEP + DXF) with dogbone corners for a PLATE_CNC_TOOL_D end mill.
 
 Run:  python build_olive.py        (needs cadquery, shapely, numpy, trimesh)
 """
@@ -16,6 +17,7 @@ import cadquery as cq
 from shapely.geometry import Polygon, Point, box as sbox
 from shapely.ops import unary_union
 from shapely import affinity
+from shapely.geometry.polygon import orient
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / 'v12' / 'fit-check'))
@@ -190,13 +192,63 @@ def build():
     hood = hood.clean()
 
     # ---- plate
-    pl = pcb()
+    pl = Polygon(pcb().exterior)                   # PCB outline only: the PCB's per-key LED windows don't belong in the plate
     holes = [rsq(cx, cy, 14.0, a) for _, cx, cy, a in keys()]
     ex, ey = T(SIDE, M['SW25']['x'], M['SW25']['y'])
     holes.append(sbox(ex - 7.5, ey - 7.5, ex + 7.5, ey + 7.5))           # EC11 encoder
     holes.append(pocket.intersection(pl))                                 # controller, OLED header and reset switch
     plate2d = pl.difference(unary_union(holes)).buffer(0)
     plate2d = max([plate2d] if plate2d.geom_type == 'Polygon' else list(plate2d.geoms), key=lambda p: p.area)
+    plate = plate_solid(plate2d)
+    # CNC version of the plate: dogbones in every sharp inside corner for a PLATE_CNC_TOOL_D end mill
+    # (true circles cut from the solid, so the STEP keeps real arcs; plate2d_cnc is the same shape as a polygon, for checks)
+    plate2d_cnc, db = dogbone(plate2d, PLATE_CNC_TOOL_D / 2)
+    plate_cnc = plate
+    for x, y in db:
+        plate_cnc = plate_cnc.cut(cyl(x, y, PLATE_CNC_TOOL_D, PLATE_BOT - 1, PLATE_TOP + 1))
+    plate_cnc = max(plate_cnc.Solids(), key=lambda v: v.Volume()).clean()
+    REPORT['plate_cnc_dogbones'] = len(db)
+
+    # ---- reference bodies for the assembly (not for cutting)
+    pcbs = cq.Solid.extrudeLinear(cq.Face.makeFromWires(to_wire(pl)), cq.Vector(0, 0, PCB_T)).moved(cq.Location(cq.Vector(0, 0, PCB_BOT)))
+    for t in STANDOFFS:
+        x, y = th(t); pcbs = pcbs.cut(cyl(x, y, 4.1, PCB_BOT - 1, PCB_TOP + 1))
+    standoffs = [cyl(*th(t), 3.5, FLOOR_TOP, PLATE_BOT) for t in STANDOFFS]
+    battery = rbox(bx0 + 0.5, by0 + 0.5, bx1 - 0.5, by1 - 0.5, FLOOR_MIN, FLOOR_MIN + 6.0, 0.8)
+    return dict(U=U, cav_poly=cav_poly, out_poly=out_poly, pocket=pocket, plate2d=plate2d, plate2d_cnc=plate2d_cnc, plate_cnc=plate_cnc,
+                case=case, hood=hood, plate=plate, pcb=pcbs, standoffs=standoffs, battery=battery)
+
+
+def dogbone(poly, r, min_turn_deg=20.0):
+    """Add a dogbone at every sharp inside corner of the material in poly, so an end mill of radius r can reach the whole
+    outline. Each dogbone is a circle of radius r through the corner, centred on the corner's bisector in the open side."""
+    poly = orient(poly, 1.0)                         # material on the left of every ring
+    cuts, centres = [], []
+    for ring in [poly.exterior, *poly.interiors]:
+        c = np.array(ring.coords[:-1])
+        n = len(c)
+        for i in range(n):
+            p0, p1, p2 = c[i - 1], c[i], c[(i + 1) % n]
+            e1, e2 = p1 - p0, p2 - p1
+            l1, l2 = np.linalg.norm(e1), np.linalg.norm(e2)
+            if l1 < 1e-6 or l2 < 1e-6: continue
+            e1, e2 = e1 / l1, e2 / l2
+            cross = e1[0] * e2[1] - e1[1] * e2[0]
+            turn = math.degrees(math.atan2(cross, float(e1 @ e2)))
+            if turn > -min_turn_deg: continue        # left turn (outside corner of the material) or a gentle bend
+            u = -e1 + e2; u /= np.linalg.norm(u)     # bisector, pointing into the open side
+            cx, cy = p1 + r * u
+            cuts.append(Point(cx, cy).buffer(r, quad_segs=32))
+            centres.append((float(cx), float(cy)))
+    out = poly.difference(unary_union(cuts)).buffer(0) if cuts else poly
+    if out.geom_type != 'Polygon':                   # a dogbone can cut off a sliver too thin to mill anyway: drop it
+        parts = sorted(out.geoms, key=lambda g: g.area)
+        REPORT['plate_cnc_dropped_slivers_mm2'] = [round(g.area, 2) for g in parts[:-1]]
+        out = parts[-1]
+    return out, centres
+
+
+def plate_solid(plate2d):
     plate = cq.Workplane('XY').add(cq.Solid.extrudeLinear(
         cq.Face.makeFromWires(to_wire(Polygon(plate2d.exterior)),
                               [to_wire(Polygon(i)).moved(cq.Location()) for i in plate2d.interiors]),
@@ -206,16 +258,7 @@ def build():
         plate = plate.cut(cyl(x, y, PLATE_HOLE_D, PLATE_BOT - 1, PLATE_TOP + 1))
         csk = cq.Solid.makeCone(0.0, PLATE_CSK_D / 2 + 0.5, PLATE_CSK_D / 2 + 0.5, cq.Vector(x, y, PLATE_TOP - PLATE_CSK_D / 2))
         plate = plate.cut(csk)
-    plate = plate.clean()
-
-    # ---- reference bodies for the assembly (not for cutting)
-    pcbs = cq.Solid.extrudeLinear(cq.Face.makeFromWires(to_wire(pl)), cq.Vector(0, 0, PCB_T)).moved(cq.Location(cq.Vector(0, 0, PCB_BOT)))
-    for t in STANDOFFS:
-        x, y = th(t); pcbs = pcbs.cut(cyl(x, y, 4.1, PCB_BOT - 1, PCB_TOP + 1))
-    standoffs = [cyl(*th(t), 3.5, FLOOR_TOP, PLATE_BOT) for t in STANDOFFS]
-    battery = rbox(bx0 + 0.5, by0 + 0.5, bx1 - 0.5, by1 - 0.5, FLOOR_MIN, FLOOR_MIN + 6.0, 0.8)
-    return dict(U=U, cav_poly=cav_poly, out_poly=out_poly, pocket=pocket, plate2d=plate2d,
-                case=case, hood=hood, plate=plate, pcb=pcbs, standoffs=standoffs, battery=battery)
+    return plate.clean()
 
 
 def mirror(shape):
@@ -250,6 +293,17 @@ def export_all(P):
         # plate DXF (flat, z = 0) for laser / waterjet / PCB fab
         flat = cq.Workplane('XY').add(f(P['plate']).moved(cq.Location(cq.Vector(0, 0, -PLATE_BOT))))
         fn = OUT / f'sofle_olive_{side}_plate.dxf'
+        exporters.export(flat.section(0.75), str(fn))
+        files[fn.name] = round(fn.stat().st_size / 1024, 1)
+        # CNC plate (dogbone corners): STEP and DXF
+        cnc = f(P['plate_cnc'])
+        fn = OUT / f'sofle_olive_{side}_plate_cnc.step'
+        cq.exporters.export(cq.Workplane().add(cnc), str(fn))
+        files[fn.name] = round(fn.stat().st_size / 1024, 1)
+        REPORT[f'{side}_plate_cnc_volume_cm3'] = round(cnc.Volume() / 1000, 2)
+        REPORT[f'{side}_plate_cnc_valid'] = cnc.isValid()
+        flat = cq.Workplane('XY').add(cnc.moved(cq.Location(cq.Vector(0, 0, -PLATE_BOT))))
+        fn = OUT / f'sofle_olive_{side}_plate_cnc.dxf'
         exporters.export(flat.section(0.75), str(fn))
         files[fn.name] = round(fn.stat().st_size / 1024, 1)
     REPORT['files_kb'] = files
