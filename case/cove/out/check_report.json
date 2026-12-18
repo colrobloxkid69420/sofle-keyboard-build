@@ -1,0 +1,212 @@
+[
+ {
+  "check": "left case: valid solid (STEP) and closed mesh (STL)",
+  "ok": true,
+  "value": ""
+ },
+ {
+  "check": "left hood: valid solid (STEP) and closed mesh (STL)",
+  "ok": true,
+  "value": ""
+ },
+ {
+  "check": "right case: valid solid (STEP) and closed mesh (STL)",
+  "ok": true,
+  "value": ""
+ },
+ {
+  "check": "right hood: valid solid (STEP) and closed mesh (STL)",
+  "ok": true,
+  "value": ""
+ },
+ {
+  "check": "right case is the left mirrored",
+  "ok": true,
+  "value": "max 0.047 mm"
+ },
+ {
+  "check": "right hood is the left mirrored",
+  "ok": true,
+  "value": "max 0.006 mm"
+ },
+ {
+  "check": "controller + OLED (+0.5 margin) under the hood roof with 0.5 clear",
+  "ok": true,
+  "value": "OLED top z 21.65, pocket roof 22.65, hood top 25.15 (olive hood 29.45)"
+ },
+ {
+  "check": "controller inside the hood pocket",
+  "ok": true,
+  "value": "12.3 from the edge"
+ },
+ {
+  "check": "OLED module inside the hood pocket",
+  "ok": true,
+  "value": "12.9 from the edge"
+ },
+ {
+  "check": "OLED header inside the hood pocket",
+  "ok": true,
+  "value": "7.1 from the edge"
+ },
+ {
+  "check": "reset switch inside the hood pocket",
+  "ok": true,
+  "value": "3.3 from the edge"
+ },
+ {
+  "check": "controller fits through the plate opening (it sits across the plate level)",
+  "ok": true,
+  "value": "controller z 14.45..17.35, plate 16.45..17.95"
+ },
+ {
+  "check": "OLED module fits through the plate opening",
+  "ok": true,
+  "value": "OLED z 17.55..21.65"
+ },
+ {
+  "check": "controller sits on its 1.5 mm shim clear of the PCB",
+  "ok": true,
+  "value": ""
+ },
+ {
+  "check": "OLED window over the OLED module",
+  "ok": true,
+  "value": ""
+ },
+ {
+  "check": "USB-C plug moulding 6.5 mm tall passes the notch",
+  "ok": true,
+  "value": "notch z 11.43..21.55, moulding 14.50..21.00"
+ },
+ {
+  "check": "USB-C plug moulding 7.6 mm tall passes the notch",
+  "ok": true,
+  "value": "notch z 11.43..21.55, moulding 13.95..21.55"
+ },
+ {
+  "check": "keycaps clear the hood",
+  "ok": true,
+  "value": "0.97 mm"
+ },
+ {
+  "check": "13 mm encoder knob clears the hood",
+  "ok": true,
+  "value": "11.6 mm"
+ },
+ {
+  "check": "hood roof over the pocket >= 2.4 mm",
+  "ok": true,
+  "value": "2.50 mm"
+ },
+ {
+  "check": "hood roof at its key-side edge (open pocket below) >= 1.8 mm",
+  "ok": true,
+  "value": "1.95 mm"
+ },
+ {
+  "check": "wood round the window rebate >= 1.4 mm",
+  "ok": true,
+  "value": "1.50 mm"
+ },
+ {
+  "check": "wood over hood magnet 1",
+  "ok": true,
+  "value": "2.89 mm"
+ },
+ {
+  "check": "wood over hood magnet 2",
+  "ok": true,
+  "value": "3.06 mm"
+ },
+ {
+  "check": "wood over hood magnet 3",
+  "ok": true,
+  "value": "4.16 mm"
+ },
+ {
+  "check": "wood over the USB notch in the hood",
+  "ok": true,
+  "value": "3.60 mm"
+ },
+ {
+  "check": "thinnest outer wall (outline to cavity) >= 3.0 mm",
+  "ok": true,
+  "value": "4.51 mm"
+ },
+ {
+  "check": "wood under the battery pocket",
+  "ok": true,
+  "value": "3.0 mm, as in the olive case"
+ },
+ {
+  "check": "rim width 0.3 mm below the top >= 2.5 mm",
+  "ok": true,
+  "value": "2.88 mm"
+ },
+ {
+  "check": "rim width 1.0 mm below the top >= 2.5 mm",
+  "ok": true,
+  "value": "3.68 mm"
+ },
+ {
+  "check": "front lip height at the deepest part of the scoop (x 100)",
+  "ok": true,
+  "value": "8.4 mm"
+ },
+ {
+  "check": "wood outside case magnet 1 >= 1.0 mm",
+  "ok": true,
+  "value": "1.15 mm"
+ },
+ {
+  "check": "wood outside case magnet 2 >= 1.0 mm",
+  "ok": true,
+  "value": "1.15 mm"
+ },
+ {
+  "check": "wood outside case magnet 3 >= 1.0 mm",
+  "ok": true,
+  "value": "1.15 mm"
+ },
+ {
+  "check": "case fits a 170 x 138 blank with a 1/8\" bit all round",
+  "ok": true,
+  "value": "161.4 x 129.7, 4.3 / 4.1 mm a side"
+ },
+ {
+  "check": "case is 20 mm thick (planed blank)",
+  "ok": true,
+  "value": "19.99 mm"
+ },
+ {
+  "check": "hood fits a 40 x 66 blank with a 1/8\" bit all round",
+  "ok": true,
+  "value": "32.3 x 59.3, 3.8 / 3.3 mm a side"
+ },
+ {
+  "check": "hood is 7.2 mm thick (blank planed from 11.5)",
+  "ok": true,
+  "value": "7.22 mm"
+ },
+ {
+  "check": "outline has no inside corner tighter than the 1/8\" bit",
+  "ok": true,
+  "value": "0.00 mm2 off"
+ },
+ {
+  "check": "fit of the case surface to the design",
+  "ok": true,
+  "value": "0.02 mm"
+ },
+ {
+  "check": "fit of the hood surface to the design",
+  "ok": true,
+  "value": "0.116 mm (worst on the 1.2 mm edge round)"
+ },
+ {
+  "check": "case top and bottom rounds made",
+  "ok": true,
+  "value": ""
+ }
+]
