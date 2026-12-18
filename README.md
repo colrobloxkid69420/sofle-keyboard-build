@@ -37,10 +37,10 @@ This is a fork of [AdielMag/sofle-keyboard-build](https://github.com/AdielMag/so
 ## Build in short
 
 1. **Parts:** [BOM_olive.md](BOM_olive.md).
-2. **Cut the case, hood and plate:** [case/olive/README.md](case/olive/README.md#machining). Two setups for each case, one for each hood, the plate from a laser or waterjet service.
-3. **Solder the PCBs** as in the [PandaKB Sofle RGB guide](https://pandakb.com/guides/sofle-rgb-mx-build-guide/): skip the TRRS jack, D2 and the 5.1K resistor, short the 4 OLED jumpers per half, socket the controllers, battery red to B+ and black to B-.
+2. **Cut the case, hood and plate:** the Cove case, [case/cove/README.md](case/cove/README.md#machining): two setups for each case and each hood. The plate files are in [case/olive/out/](case/olive/out/). The original straight-sided olive case is in [case/olive/](case/olive/README.md).
+3. **Solder the PCBs** as in the [PandaKB Sofle RGB guide](https://pandakb.com/guides/sofle-rgb-mx-build-guide/): skip the TRRS jack, D2 and the 5.1K resistor, short the 4 OLED jumpers per half, battery red to B+ and black to B-. For the Cove case's low screen, solder the controller straight to the PCB and the OLED on top of it: [case/cove/README.md](case/cove/README.md#soldering-for-the-low-screen).
 4. **Flash:** download the firmware artifact from the Actions run of [zmk-config-sofle](https://github.com/colrobloxkid69420/zmk-config-sofle) (or of this repo for the plain stock config), flash `settings_reset` on both halves first, then the left and right `.uf2` (double-tap reset, copy the file). The web app is in that repo's `web/` folder.
-5. **Assemble:** [case/olive/README.md](case/olive/README.md#assembly).
+5. **Assemble:** [case/olive/README.md](case/olive/README.md#assembly), with the changes in [case/cove/README.md](case/cove/README.md#assembly-changes).
 
 With the zmk-config-sofle firmware, edit the keymap and lighting in its Sofle Studio web app. The plain config in `firmware/` uses ZMK's stock Sofle keymap: hold LOWER and RAISE for the ADJUST layer (Bluetooth profiles, RGB, and on the right half Studio unlock, reset and bootloader), and edit it in `firmware/sofle.keymap` or with [ZMK Studio](https://zmk.studio) over USB on the left half.
 

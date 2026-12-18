@@ -1,0 +1,110 @@
+{
+ "outline_spline_deviation_mm": 0.0053,
+ "outer_bounds": [
+  -3.85,
+  -4.0,
+  157.58,
+  125.74
+ ],
+ "outer_size": [
+  161.43,
+  129.74
+ ],
+ "magnets": [
+  [
+   147.003,
+   85.0
+  ],
+  [
+   147.003,
+   104.0
+  ],
+  [
+   140.89999999999998,
+   119.277
+  ]
+ ],
+ "case_surface_fit_error_mm": 0.02,
+ "case_surface_poles": [
+  166,
+  135
+ ],
+ "case_rounds": {
+  "top": true,
+  "bottom": true
+ },
+ "case_time_s": 75.2,
+ "hood_surface_fit_error_mm": 0.116,
+ "hood_surface_poles": [
+  122,
+  212
+ ],
+ "hood_round": "1.2 mm, in the surface",
+ "hood_time_s": 113.0,
+ "stack": {
+  "pcb_top": 12.95,
+  "controller": [
+   14.45,
+   16.05
+  ],
+  "oled": [
+   17.55,
+   21.65
+  ],
+  "usb_top": 19.35,
+  "plate": [
+   16.45,
+   17.95
+  ],
+  "wall_top": 19.95,
+  "hood": [
+   17.95,
+   22.65,
+   25.15
+  ]
+ },
+ "left_case_volume_cm3": 198.8,
+ "left_case_valid": true,
+ "left_case_size": [
+  161.77,
+  130.07,
+  20.27
+ ],
+ "left_hood_volume_cm3": 5.75,
+ "left_hood_valid": true,
+ "left_hood_size": [
+  32.41,
+  59.37,
+  7.29
+ ],
+ "right_case_volume_cm3": 198.8,
+ "right_case_valid": true,
+ "right_case_size": [
+  161.77,
+  130.07,
+  20.27
+ ],
+ "right_hood_volume_cm3": 5.75,
+ "right_hood_valid": true,
+ "right_hood_size": [
+  32.41,
+  59.37,
+  7.29
+ ],
+ "files_kb": {
+  "sofle_cove_left_case.step": 6378.2,
+  "sofle_cove_left_case.stl": 4900.8,
+  "sofle_cove_left_case.dxf": 195.3,
+  "sofle_cove_left_hood.step": 3379.8,
+  "sofle_cove_left_hood.stl": 10306.1,
+  "sofle_cove_left_hood.dxf": 66.4,
+  "sofle_cove_left_assembly.step": 11464.8,
+  "sofle_cove_right_case.step": 6374.0,
+  "sofle_cove_right_case.stl": 4875.4,
+  "sofle_cove_right_case.dxf": 195.9,
+  "sofle_cove_right_hood.step": 3316.6,
+  "sofle_cove_right_hood.stl": 10302.1,
+  "sofle_cove_right_hood.dxf": 65.3,
+  "sofle_cove_right_assembly.step": 11402.8
+ }
+}
